@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="checkered.css">
+    <title>prelude</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: consolas;
+        }
+
+        body {
+            margin-left: 150px;
+            margin-right: 150px;
+        }
+
+        h1 {
+            padding: 10px;
+        }
+
+        /* img, */
+        hr,
+        p,
+        button {
+            margin: 5px;
+        }
+
+        #thumb-gallery {
+            height: 200px;
+            width: 200px;
+            /* border-style: groove; */
+        }
+
+        /* #thumb-gallery:hover {
+            scale: 1.1;
+        } */
+
+        #banners {
+            margin: 20px;
+        }
+
+        div {
+            display: inline-table;
+            text-align: center;
+            /* padding: 5px; */
+        }
+
+        button {
+            border: 0px;
+            background-color: transparent;
+            font-size: 14pt;
+        }
+
+        button:hover {
+            color: magenta;
+        }
+
+        #sections {
+            justify-content: center;
+        }
+
+        #overview,
+        #sections {
+            display: none;
+        }
+        #placeholder {
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body class="checkered">
+
+    <h1><a href="">Rokopathos</a> | Roko OCs Archive</h1>
+
+    <div>
+        <p>
+            <button onclick="showDiv('overview')"><u>overview</u></button>
+            \
+            <button onclick="showDiv('sections')"><u>sections</u></button>
+
+        </p>
+    </div>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Navbar</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Dropdown
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Action</a></li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+
+    <hr>
+
+    <div id="placeholder">
+        <h1>hello :3</h1>
+        <p>Rokopathos is an archive web to preserve my oc info. <br>
+            I (roko) usually just post art at my instagram.. <br>
+            if u want to you can come visit, enjoy~</p>
+    </div>
+
+    <div class="center" id="overview">
+        <!-- <img src="img/thumbnails/starrie-dithered.png" alt="" id="thumb-gallery"> -->
+        <img src="img/thumbnails/starrie-dithered.png" alt="" id="thumb-gallery">
+        <img src="img/thumbnails/starrie-dithered.png" alt="" id="thumb-gallery">
+        
+    </div>
+
+    <div class="center" id="sections">
+        <img src="" alt="inside lense" id="banners"> <br>
+        <a href="inside+lense.html">a</a> <br>
+        <img src="" alt="oddity circle" id="banners"> <br>
+        <a href="oddity_circle.html">a</a> <br>
+    </div>
+
+    <script>
+        function showDiv(divId) {
+            var divs = document.querySelectorAll("#placeholder, #overview, #sections");
+            for (var i = 0; i < divs.length; i++) {
+                divs[i].style.display = "none";
+            }
+
+            var div = document.getElementById(divId);
+            div.style.display = "block";
+
+            var divPholder = document.getElementById("placeholder");
+            divPholder.style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

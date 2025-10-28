@@ -1,0 +1,19 @@
+        .scrolling-text {
+            white-space: nowrap;
+            /* Prevent text wrapping */
+            animation: scroll 10s linear infinite;
+            /* Animation details */
+        }
+
+        /* @keyframes scroll {
+            from {
+                transform: translateX(100%);
+            }
+
+            /* Start from right */
+            to {
+                transform: translateX(-100%);
+            }
+
+            /* Move to left and loop back */
+        } */

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            /* box-sizing: border-box; */
+            font-family: consolas;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        @keyframes toright {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes toleft {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .logos {
+            overflow: hidden;
+            padding: 10px;
+            background-color: black;
+            /* nowrap works like hidden overflow! */
+            white-space: nowrap;
+        }
+
+        .logos:hover .logos-slide {
+            animation-play-state: paused;
+        }
+
+        .logos-slide {
+            display: inline-block;
+        }
+
+        .right {
+            animation: 60s toright infinite linear;
+
+        }
+
+        .left {
+            animation: 60s toleft infinite linear;
+
+        }
+
+        .logos-slide img {
+            height: 150px;
+            margin: 0 5px;
+        }
+
+        .top {
+            position: absolute;
+            top: 0;
+        }
+
+        .bottom {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .middle {
+            color: blue;
+            text-align: center;
+            font-size: larger;
+        }
+
+        /* For large screens (full window or maximized) */
+        @media (min-width: 768px) {
+            .middle {
+                margin-top: 26%;
+            }
+        }
+
+        /* For smaller screens (half window or less) */
+        @media (max-width: 767px) {
+            .middle {
+                margin-top: 54%;
+            }
+        }
+
+        #overlay {
+            position: fixed;
+            display: none;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        #text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            font-size: 50px;
+            color: white;
+            transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top">
+        <div class="logos">
+            <div class="logos-slide right">
+                <img src="img/profiles/2024-03-07_022952.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/kangel.png" alt="">
+            </div>
+        </div>
+        <div class="logos">
+            <div class="logos-slide left">
+                <img src="img/profiles/2024-03-07_022952.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/kangel.png" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="middle">
+        <button onclick=on()>rokopathos</button>
+        <p>an OC archival</p>
+    </div>
+
+    <div id="overlay" onclick="off()">
+        <div id="text">Overlay Text</div>
+    </div>
+
+    <div class="bottom">
+        <div class="logos">
+            <div class="logos-slide right">
+                <img src="img/profiles/2024-03-07_022952.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/kangel.png" alt="">
+            </div>
+        </div>
+        <div class="logos">
+            <div class="logos-slide left">
+                <img src="img/profiles/2024-03-07_022952.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/placeholder_profile.png" alt="">
+                <img src="img/profiles/kangel.png" alt="">
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        var logos = document.querySelectorAll(".logos");
+
+        for (var i = 0; i < logos.length; i++) {
+            // Check if content exists (Optional - Option 2)
+            var logosSlide = logos[i].querySelector(".logos-slide");
+            //     if (logosSlide.children.length === 0) {
+            //         // Add placeholder content if needed
+            //         logosSlide.innerHTML = `
+            //   <img src="img/profiles/placeholder_profile.png" alt="">
+            //   <img src="img/profiles/placeholder_profile.png" alt="">
+            // `;
+            //     }
+
+            var copy = logos[i].querySelector(".logos-slide").cloneNode(true);
+            logos[i].appendChild(copy);
+        }
+
+        function on() {
+            document.getElementById("overlay").style.display = "block";
+        }
+
+        function off() {
+            document.getElementById("overlay").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>

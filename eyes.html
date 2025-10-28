@@ -1,0 +1,146 @@
+<!-- https://codepen.io/search/pens?q=crazy+eyes -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+     :root {
+    --eyeSize: 90px;
+    --eye-margin: 30px;
+    --eyeColor: yellow;
+    --borderColor: blue;
+    --backgroundColor: blue;
+  }
+
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: var(--backgroundColor);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  .eye-wrapper {
+    width: var(--eyeSize);
+    height: var(--eyeSize);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, white, white 60%, black 100%);
+    margin: var(--eye-margin);
+    position: relative;
+  }
+
+  .eye {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: solid 2px var(--borderColor);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+  }
+
+  .eye-ball {
+    width: calc(var(--eyeSize) / 1.7);
+    height: calc(var(--eyeSize) / 1.7);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--eyeColor) 40%, var(--borderColor) 90%);
+    margin-top: -3px;
+    border: solid 2px var(--borderColor);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .eye-iris {
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+    background: var(--borderColor);
+  }
+
+  .eye-wrapper:hover .eye {
+    transform: rotate(0);
+    align-items: center;
+  }
+
+  .eye-wrapper:hover .eye-ball {
+    margin: 0;
+  }
+
+  .light {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 50%, white 10%, transparent 50%);
+    border-radius: 50%;
+    top: 20%;
+    right: 20%;
+  }
+
+</style>
+
+<body>
+
+    <script>
+        const size = getComputedStyle(document.documentElement).getPropertyValue('--eyeSize');
+const distance = getComputedStyle(document.documentElement).getPropertyValue('--eye-margin');
+const computedSize = parseInt(size) + 2 * parseInt(distance);
+
+const areaWidth = window.innerWidth;
+const areaHeight = window.innerHeight;
+
+const rows = Math.floor(areaWidth / computedSize);
+const cols = Math.floor(areaHeight / computedSize);
+const eyesCount = rows * (cols + 1);
+
+const eyeElement = `
+<div class="eye-wrapper">
+  <div class="eye">
+    <div class="eye-ball">
+      <div class="eye-iris"></div>
+    </div>
+  </div>
+  <div class="light"></div>
+</div>
+`;
+
+function onMouseMove(event) {
+  const eyes = document.getElementsByClassName("eye");
+  for (let i in eyes) {
+    const eye = eyes[i];
+    if (eye.style) {
+      const { x, y, width, height } = eye.getBoundingClientRect();
+      const left = x + width / 2;
+      const top = y + height / 2;
+      const rad = Math.atan2(event.pageX - left, event.pageY - top);
+      const degree = rad * (180 / Math.PI) * -1 + 180;
+      eye.style.transform = "rotate(" + degree + "deg)";
+    }
+  }
+}
+
+function renderEyes() {
+  const body = document.querySelector('body');
+
+  for (let i = 1; i <= eyesCount; i++) {
+    body.innerHTML += eyeElement;
+  }
+}
+
+window.onload = renderEyes;
+document.onmousemove = onMouseMove;
+
+    </script>
+    
+</body>
+
+</html>
